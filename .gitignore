@@ -1,0 +1,17 @@
+/node_modules
+/dist
+/coverage
+informix
+.devcontainer/
+/.vscode-server
+/connect450FC11
+/dist
+/.npm
+/.devcontainer
+/.cache
+/.ssh
+qemu*
+id_rsa
+.gitconfig
+core
+.bash_history

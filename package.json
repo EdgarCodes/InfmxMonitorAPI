@@ -1,0 +1,54 @@
+{
+  "name": "infmxmonitorapi",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node app.ts",
+    "build": "tsc",
+    "prod": "node dist/app.js",
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/websocket": "^11.2.0",
+    "axios": "^1.12.2",
+    "fastify": "^5.6.1",
+    "odbc": "^2.4.9",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.7.2",
+    "@types/ws": "^8.18.1",
+    "jest": "^30.2.0",
+    "jest-sonar-reporter": "^2.0.0",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2"
+  },
+  "nyc": {
+    "include": [
+      "src/**/*.*"
+    ],
+    "extension": [
+      ".ts",
+      ".js"
+    ],
+    "reporter": [
+      "lcov",
+      "html"
+    ],
+    "report-dir": "coverage",
+    "require": [
+      "ts-node/register",
+      "source-map-support/register"
+    ],
+    "compilers": [
+      "ts-node/register"
+    ],
+    "all": true,
+    "recursive": true
+  }
+}

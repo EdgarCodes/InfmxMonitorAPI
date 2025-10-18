@@ -1,0 +1,71 @@
+FROM --platform=linux/amd64 ubuntu:20.04
+
+# Create a working directory in the container
+WORKDIR /app/
+
+# # Copy package.json and package-lock.json into the container
+COPY package*.json ./
+
+# Update package repository information and install necessary packages
+RUN apt-get update && \
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+  curl \
+  tar \
+  unixodbc \
+  unixodbc-dev \
+  ca-certificates \
+  gcc \
+  git \
+  software-properties-common \
+  openssh-client \
+  sshpass \
+  gnupg
+
+RUN curl -sL https://deb.nodesource.com/setup_20.x  | bash -
+RUN apt-get -y install nodejs
+RUN npm install
+
+# # Copy the rest of your project's source files into the container
+COPY . .
+
+COPY informix /etc/secrets/app/informix
+
+COPY id_rsa /app/.ssh/id_rsa
+
+RUN chmod 600 /app/.ssh/id_rsa
+
+# # Compile TypeScript code to JavaScript
+RUN npm run build
+
+# ## run tests
+# RUN npm run test
+
+# Make port 8080 available outside the container
+EXPOSE 8080
+
+# Create a new group with a specific id
+RUN groupadd -g 10001 appGrp
+
+# Create a new user with a specific id, no home directory, no shell, and add it to the new group
+RUN useradd -u 10000 -s /usr/sbin/nologin -d /app/ -g appGrp app
+
+# Set ownership of /app to the new user and group
+RUN chown -R 10000:10001 /app
+
+# Download and extract the shared library
+RUN curl -O https://generic.ci.artifacts.walmart.com/artifactory/striudb-generic/thirdparty/connect64/ubuntu/450FC11/1.0.0/450FC11-1.0.0-ubuntu.tar.gz && \
+  tar -zxvf 450FC11-1.0.0-ubuntu.tar.gz && \
+  rm 450FC11-1.0.0-ubuntu.tar.gz
+
+ENV LD_LIBRARY_PATH=/app/connect450FC11/lib/esql:$LD_LIBRARY_PATH
+
+# # Set the user to the newly created user
+USER app
+
+ENV CLIENT_LOCALE=en_US.8859-1
+ENV DB_LOCALE=en_US=.8859-1
+ENV TranslationDLL=/app/connect450FC11/lib/cli/esql/igo4a304.so
+ENV INFORMIXDIR=/app/connect450FC11
+
+# CMD ["sleep", "200000"]
+CMD ["npm", "run", "start"]
