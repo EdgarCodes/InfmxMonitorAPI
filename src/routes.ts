@@ -4,7 +4,7 @@ import { WebSocket } from "ws";
 import odbc from "odbc";
 import { Job } from "./models/job";
 import { getServerStatus } from "./controller/utils";
-import { getSessions } from "./controller/sessions";
+import { getSessionDetails, getSessions } from "./controller/sessions";
 
 async function routes(server: FastifyInstance) {
     server.route({
@@ -41,10 +41,13 @@ async function routes(server: FastifyInstance) {
 
                 switch (job.action) {
                     case "cpu-sessions":
-                        const sessions = await getSessions(connection)
+                        const sessions = await getSessions(connection, job.details?.["orderBy"])
                         socket.send(JSON.stringify(sessions));
                         break;
-                    case "memory-sessions":
+                    case "session-details":
+                        const sessionID = job.details?.["sessionID"]
+                        const sessionDetails = await getSessionDetails(connection, sessionID)
+                        socket.send(JSON.stringify(sessionDetails));
                         break;
                     case "engine-status":
                         const engineStatus = await getServerStatus(connection)

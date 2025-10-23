@@ -1,6 +1,6 @@
 export class Job {
   action: string; // Action job will take
-  details: object; // Any addition data required by action
+  details?: { [key: string]: any }; // Any addition data required by action
 
   static fromJSON(jsonData:any) {
     // Mesage will be in specific format

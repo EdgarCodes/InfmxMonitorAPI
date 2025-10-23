@@ -1,0 +1,83 @@
+profiles:
+  - basic-docker-build
+  - node
+
+owner:
+  group: informix masters
+notify:
+  slack:
+    channelName: infmxmonitorapi
+build:
+  docker:
+    app:
+      dockerFile: Dockerfile
+      buildArgs:
+        cpd: ${concordProcessId}
+        BUILD_URL: ${BUILD_URL}
+        LOOPER_ID: ${LOOPER_RUN_ID}
+        job_name: $JOB_NAME
+        job_url: $JOB_URL
+        jenkins_url: $JENKINS_URL
+        github_repo_git_url: $GITHUB_REPO_GIT_URL
+        github_branch_name: $GITHUB_BRANCH_NAME
+        looper_job_type: $LOOPER_JOB_TYPE
+        nodeVersion: 20.9.0
+        enableTestReporting: true
+        sonarEnable: true
+        sonarOpts: "-Dproject.settings=sonar-project.properties -Dsonar.projectVersion={{ $.kitt.build.version }}"
+deploy:
+  namespace: infmxmonitorapi
+  helm:
+    values:
+      secrets:
+        akeyless: true
+        config:
+          akeyless:
+            path: "/Prod/WCNP/homeoffice/informix masters"
+        files:
+          - destination: /app/informix
+            content: "Informix"
+        file_refresh: true
+      networking:
+        httpsEnabled: true
+        httpEnabled: true
+        httpsRedirect: true
+        pathPrefix: /
+        externalPort: 8080
+        internalPort: 8080
+        ports:
+          http:
+            externalPort: 8080
+            internalPort: 8080
+            protocol: TCP
+      livenessProbe:
+        enabled: true
+        path: /
+        port: 8080
+        probeInterval: 180
+        wait: 120
+        timeout: 240
+        failureThreshold: 5
+      readinessProbe:
+        enabled: true
+        path: /
+        port: 8080
+        probeInterval: 180
+        wait: 120
+        timeout: 240
+        failureThreshold: 5
+      min:
+        cpu: 2
+        memory: 2048Mi
+      max:
+        cpu: 2
+        memory: 2048Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsUser: 1000
+  stages:
+    - name: dev
+      target:
+        cluster_id: useast-dev-az-003
+      refs: [main]
+      flows: [release]
