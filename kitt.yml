@@ -46,9 +46,9 @@ deploy:
             content: "Informix"
         file_refresh: true
       networking:
-        httpsEnabled: true
+        httpsEnabled: false
         httpEnabled: true
-        httpsRedirect: true
+        httpsRedirect: false
         pathPrefix: /
         externalPort: 8080
         internalPort: 8080
