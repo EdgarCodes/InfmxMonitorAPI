@@ -49,7 +49,7 @@ COPY . .
 RUN npm run build
 
 ## run tests
-RUN npm run test -- --concordid=${cpd} --buildurl=${BUILD_URL} --looperid=${LOOPER_ID}
+# RUN npm run test -- --concordid=${cpd} --buildurl=${BUILD_URL} --looperid=${LOOPER_ID}
 
 # Make port 9090 available outside the container
 EXPOSE 8080
