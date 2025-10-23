@@ -6,7 +6,7 @@ owner:
   group: informix masters
 notify:
   slack:
-    channelName: infmxmonitorapi
+    channelName: infmx-monitor-api
 build:
   docker:
     app:
