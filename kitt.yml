@@ -1,3 +1,10 @@
+setup:
+  releaseVersionPrefix: "v"
+  releaseRefs: ["main"]
+  featureflagMap:
+      isGoldenSignalGateEnabled: true
+      useFullLooperContentKitt: true
+
 profiles:
   - basic-docker-build
   - node
