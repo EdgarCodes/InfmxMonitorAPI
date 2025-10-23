@@ -3,7 +3,7 @@ import websocketPlugin from "@fastify/websocket";
 import routes from './src/routes';
 
 // Server
-const server: FastifyInstance = Fastify({ logger: { level: 'debug'}, https: {rejectUnauthorized: false}});
+const server: FastifyInstance = Fastify({ logger: { level: 'debug'}});
 
 // Websockets
 server.register(websocketPlugin);
