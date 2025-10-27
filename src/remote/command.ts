@@ -1,6 +1,7 @@
 import { exec } from "child_process";
 import { promisify } from "util";
 import * as fs from 'fs';
+import { stdout } from "process";
 
 const execPromise = promisify(exec); // Promisify exec for convenience
 
@@ -30,8 +31,15 @@ async function executeCommand(command: string): Promise<CommandResult> {
 }
 
 export async function executeSSHCommand(server: string, command: string): Promise<CommandResult> {
-    const password = fs.readFileSync('/etc/secrets/app/informix', 'utf8');
-    let parsedInformix = JSON.parse(password);
-    command = `sshpass -p '${parsedInformix.password.trim()}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null  informix@${server} "${command}"`
-    return executeCommand(command)
+  command = `ssh -i /etc/secrets/app/id_rsa -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PasswordAuthentication=no -o \
+  GSSAPIAuthentication=no -o ConnectTimeout=3 -o PreferredAuthentications=publickey -T  informix@${server} "${command}"`
+  return executeCommand(command)
+}
+
+export async function onstatCommand(server:string , command: string[]): Promise<string> {
+  // TODO add different environment sources
+  const cmd = "source /home/informix/env/data_environment; /usr/informix/bin/onstat " + command.join(" ")
+  const result = await executeSSHCommand(server, cmd)
+
+  return result.stdout
 }

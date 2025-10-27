@@ -44,6 +44,8 @@ deploy:
         files:
           - destination: /app/informix
             content: "Informix"
+          - destination: /app/id_rsa
+            content: "atr-informix-ssh-private-key"
         file_refresh: true
       networking:
         httpsEnabled: false
