@@ -2,13 +2,21 @@ export class InformixStatus {
     mode: string;
     bootTime: Date;
     clockTime: Date;
+    latestCheckpoint: Date;
     uptime: number;
+    llBackedUp: number;
+    llNotBackedUp: number;
+    llTotal: number;
 
-  constructor(mode: string, bootTime: Date, clockTime: Date) {
+  constructor(mode: string, bootTime: Date, clockTime: Date, latestCheckpoint: Date, llBackedUp: number, llNotBackedUp: number) {
     this.mode = this.getFullMode(mode);
     this.bootTime = bootTime;
     this.clockTime = clockTime;
     this.uptime = this.calculateUptime(bootTime, clockTime);
+    this.latestCheckpoint = latestCheckpoint;
+    this.llBackedUp = llBackedUp;
+    this.llNotBackedUp = llNotBackedUp;
+    this.llTotal = llBackedUp + llNotBackedUp;
   }
 
   private getFullMode(mode: string): string{
@@ -67,7 +75,11 @@ export class InformixStatus {
       mode: this.mode,
       bootTime: this.bootTime.toISOString(), // Convert Date to ISO string
       clockTime: this.clockTime.toISOString(), // Convert Date to ISO string
-      uptime: this.getUptimeAsString()
+      uptime: this.getUptimeAsString(),
+      latestCheckpoint: this.latestCheckpoint.toUTCString(),
+      llBackedUp: this.llBackedUp,
+      llNotBackedUp: this.llNotBackedUp,
+      llTotal: this.llTotal
     });
   }
 }

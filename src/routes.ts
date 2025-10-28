@@ -3,7 +3,8 @@ import { getDBConnection } from "./remote/database";
 import { WebSocket } from "ws";
 import odbc from "odbc";
 import { Job } from "./models/job";
-import { getServerStatus, getBu } from "./utils/utils";
+import { getBu } from "./utils/utils";
+import { getServerStatus } from "./controller/engine"
 import { getSessionDetails, getSessions, getRecentSessions } from "./controller/sessions";
 import { onstatCommand } from "./remote/command";
 
