@@ -84,6 +84,48 @@ export class InformixStatus {
   }
 }
 
+export class InformixSessionOverview {
+    sessionID: string;
+    pid: number;
+    user: string;
+    application: string;
+    connectionState: string;
+    operation: string;
+    cpu: number;
+    memory: number;
+    freeMemory: number;
+    totalMemory: number;
+    bufferReads: number;
+    bufferWrites: number;
+    hostname: string;
+    threadID: string;
+    lockReqs: number;
+    locksHeld: number;
+
+    constructor(sessionID: string, pid: number, user: string, application: string,
+        connectionState: string, operation: string, cpu: number, memory: number, totalMemory: number,
+        bufferReads: number, bufferWrites: number, hostname: string, threadID: string, lockReqs: number, locksHeld: number
+    ) {
+        this.sessionID = sessionID;
+        this.pid = pid;
+        this.user = user.trim();
+        this.application = application.trim() === '' ? 'N/A': application.trim();
+        this.connectionState = connectionState.trim();
+        this.operation = operation;
+        this.cpu = cpu;
+        this.memory = Number(memory);
+        this.totalMemory = Number(totalMemory);        
+        this.freeMemory = Number(totalMemory - memory);
+        this.bufferReads = bufferReads;
+        this.bufferWrites = bufferWrites;
+        this.hostname = hostname.trim() === '' ? 'N/A': hostname.trim();
+        this.threadID = threadID;
+        this.lockReqs = Number(lockReqs);
+        this.locksHeld = locksHeld;
+    }
+
+}
+
 export class InformixSession {
     sessionID: string;
     pid: number;
@@ -292,5 +334,34 @@ export class FullInformixSession {
   constructor(session: InformixSession, sessionDetails: InformixSessionDetails,) {
       this.session = session;
       this.sessionDetails = sessionDetails
+  }
+}
+
+
+export class InformixTableLockSummary { 
+    database: string
+    tabName: string
+    totalLocks: number
+    xLocks: number
+    sLocks: number
+    isLocks: number
+    ixLocks: number
+
+  constructor(
+    database: string,
+    tabName: string,
+    totalLocks: number,
+    xLocks: number,
+    sLocks: number,
+    isLocks: number,
+    ixLocks: number
+  ) {
+    this.database = database.trim();
+    this.tabName = tabName.trim();
+    this.totalLocks = totalLocks;
+    this.xLocks = xLocks;
+    this.sLocks = sLocks;
+    this.isLocks = isLocks;
+    this.ixLocks = ixLocks;
   }
 }

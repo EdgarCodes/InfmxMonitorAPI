@@ -7,6 +7,7 @@ import { getBu } from "./utils/utils";
 import { getServerStatus } from "./controller/engine"
 import { getSessionDetails, getSessions, getRecentSessions } from "./controller/sessions";
 import { onstatCommand } from "./remote/command";
+import { getTableLockSummary } from "./controller/lock";
 
 async function routes(server: FastifyInstance) {
     server.route({
@@ -58,6 +59,10 @@ async function routes(server: FastifyInstance) {
                     case "engine-status":
                         const engineStatus = await getServerStatus(connection)
                         socket.send(engineStatus.toJSON());
+                        break;
+                    case "locks-summary":
+                        const locksSummary = await getTableLockSummary(connection, job.details?.["orderBy"])
+                        socket.send(JSON.stringify(locksSummary));
                         break;
                     case "onstat":
                         const onstatCMD = job.details?.["onstatCMD"]

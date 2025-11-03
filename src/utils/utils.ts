@@ -17,9 +17,9 @@ export const getBu = (server: string): string => {
       return "rxd"
     }
     else if (dc_a_pattern.test(server) || dc_b_pattern.test(server) || dc_infmx_pattern.test(server) || dc_infmxro_pattern.test(server)) { 
-      return "dc"
+      return "dsinfmx"
     }
     else {
-      return "ho"
+      return "cerr600282_dr"
     }
 }
